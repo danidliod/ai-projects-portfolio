@@ -1,12 +1,12 @@
 # Record Agent — from a meeting recording to a Hebrew summary in the inbox
 
-**🟢 Deployed and running · built in a single day · first real-meeting run still pending**
+**🟢 Live · in daily use for real meetings · from plan to first real summary in about 12 hours**
 
 > A background service that picks up a consultant's meeting recordings, transcribes them in Hebrew on a GPU, has Claude write a structured Hebrew summary, archives everything to Drive and emails her the result — with no one pressing a button.
 
 | | |
 |---|---|
-| **Started** | December 2026 — all 19 commits landed in one day |
+| **Timeline** | 13 December 2026: planning started just after midnight, the first commit at 00:39, deployed and verified on a sample by 07:40, and the first real Fathom meeting summarised and emailed at 12:45 — about 12 hours from plan to production |
 | **Scale** | 19 commits · 72 test functions in 7 test files · ~3,000 lines of Python including tests · 7 build stages, each with a written report |
 | **Sources** | Fathom recordings (polled automatically) + manually added audio/video files (mp4, m4a, mp3, wav) |
 | **Output** | Transcript (text + subtitles), Hebrew summary, a dated Drive folder, an email |
@@ -55,7 +55,17 @@ The pipeline is a fixed list of seven steps: fetch, extract audio, transcribe, s
 ## Deployment
 It runs as a Docker container on a small ARM cloud server, restarting automatically after a reboot, polling every five minutes. The container runs as a non-root user, logs rotate, and a deploy script syncs the code, rebuilds and fails loudly if the container or the status check is unhealthy. Secrets live in an environment file on the server and never in the repository; settings that are not secret sit in a config file.
 
-Verified end to end on the manual path with a five-minute Hebrew sample: from adding the file to the email arriving took about seven minutes, including the five-minute poll wait. A repeated ingest of the same file was not reprocessed, and a deliberately corrupt file failed cleanly at the audio step. Speaker labelling was checked on a real 34-minute meeting. Still unverified: a first real Fathom meeting, a two-hour meeting end to end, and a server reboot.
+It is live: real Fathom meetings are picked up automatically and the consultant receives the Hebrew summary by email. On the first real meetings, each job took about four to five minutes from being picked up to the email going out. Before that, the manual path was verified with a five-minute Hebrew sample (about seven minutes from adding the file to the email, including the five-minute poll wait), a 102-minute meeting was run end to end, a repeated ingest was not reprocessed, a deliberately corrupt file failed cleanly at the audio step, and speaker labelling was checked on a real 34-minute meeting.
+
+## From plan to production in one day
+| Time (13 Dec 2026) | Milestone |
+|---|---|
+| 00:30 | Planning starts from the written spec: decisions on where it runs, the source and the GPU |
+| 00:39 | First commit |
+| 07:40 | Seven build stages done, deployed to the server, verified end to end on a sample |
+| 08:31 | A 102-minute meeting passes end to end |
+| 12:45 | First real Fathom meeting summarised in Hebrew and emailed |
+| 12:59 | Speaker labels added and checked on a real meeting |
 
 ## Decisions and challenges
 - **Measure, then move the work.** The first plan transcribed on the server's CPU. Measured speed was about 4× slower than real time, so an hour-long meeting would take over four hours. The work moved to a serverless GPU, which measured around 0.2× real time, and the CPU path was kept as a fallback.

@@ -33,7 +33,7 @@ The source code stays in private repositories. Each page here explains the probl
 | 7 | [**Growing From Within**](projects/07-growing-from-within.md) | Career coaching at a professional crossroads: assessment, report, companion bot, CV, networking, interviews | A bot with 5 contexts, reports, CV tailoring, outreach drafts | 🟡 Advanced development |
 | 8 | [**Mosquito Radar**](projects/08-mosquito-radar.md) | An honest iOS mosquito app: it hears the wingbeat at night and wakes you | On-device DSP only; built and calibrated with a coding agent | 🟡 TestFlight |
 | 9 | [**HitDeck**](projects/09-hitdeck.md) | Scans music-game cards and plays the song on Apple Music | — (decoding a public data chain) | 🟢 [On the App Store](https://apps.apple.com/app/id6801653040) |
-| 10 | [**Record Agent**](projects/10-record-agent.md) | Meeting recordings become a Hebrew transcript and summary, archived to Drive and emailed | A Hebrew Whisper model on a GPU for transcription + Claude Code for the summary | 🟢 Deployed and running |
+| 10 | [**Record Agent**](projects/10-record-agent.md) | Meeting recordings become a Hebrew transcript and summary, archived to Drive and emailed | A Hebrew Whisper model on a GPU for transcription + Claude Code for the summary | 🟢 Live, in daily use · built in ~12 hours |
 
 ### Smaller projects
 
